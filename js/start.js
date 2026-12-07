@@ -1,8 +1,11 @@
 // PayRoll Protect · Start now (start.html): a guided run through what a site gets, in the
 // visitor's own figures. Six steps, one on screen at a time: sites, exposure, an invoice check,
-// what arrives, the price, then the plan. The figures live in the address (?workers=&sites=&spend=
-// &method=&rate=&company= plus the invoice totals), the step in the hash, so Back works, a reload
-// keeps its place, and the plan page can be sent on or opened from the email.
+// what arrives, the price, then the plan. The step lives in the hash, so Back works and a reload keeps
+// its place. The figures (workers, sites, spend, method, rate, company and the invoice totals) are
+// kept for this tab, not in the address, because the Meta Pixel reports the address of the page. The
+// plan's link still carries them (?workers=&sites=&spend=…#plan), so it can be sent on or opened from
+// the email: params.js reads them and takes them out of the address.
+import { PARAMS, remember as keep, recall } from './params.js';
 import { boot } from './boot.js';
 import { initConsent } from './consent.js';
 import { initScroll } from './scroll.js';
@@ -59,7 +62,8 @@ function initStart() {
   const back = qs('[data-sn="back"]', root), next = qs('[data-sn="next"]', root);
   const workers = qs('#sn-workers'), sites = qs('#sn-sites'), spend = qs('#sn-spend'), rate = qs('#sn-rate');
   const lines = qs('#sn-lines'), company = qs('#sn-company');
-  const q = new URLSearchParams(location.search);
+  const q = Array.from(PARAMS.keys()).length ? PARAMS : recall('start');
+  if (Array.from(PARAMS.keys()).length) keep('start', PARAMS.toString());
   const s = {
     workers: clamp(Number(q.get('workers')) || 40, 5, 500),
     sites: clamp(Number(q.get('sites')) || 1, 1, 20),
@@ -143,12 +147,14 @@ function initStart() {
     qs('h1', steps[at]).focus({ preventScroll: true });
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
-  // The address carries the figures and the step. Safari allows a hundred history writes in half a
-  // minute, so a slider's every tick must not write one, and a refused write must not stop a step.
+  // The tab keeps the figures; the address carries only the step. Safari allows a hundred history
+  // writes in half a minute, so a slider's every tick must not write one, and a refused write must
+  // not stop a step.
   let syncT = 0;
   function remember(push) {
     clearTimeout(syncT);
-    const url = location.pathname + '?' + query() + '#' + STEPS[at];
+    keep('start', query());
+    const url = location.pathname + location.search + '#' + STEPS[at];
     try { if (push) history.pushState({ at }, '', url); else history.replaceState({ at }, '', url); } catch { /* over Safari's limit: the next write will catch up */ }
   }
   const first = STEPS.indexOf(location.hash.slice(1));
@@ -157,7 +163,7 @@ function initStart() {
   next.addEventListener('click', () => show(at + 1, true));
   back.addEventListener('click', () => show(at - 1, true));
 
-  // The inputs: each change redraws every figure and rewrites the address.
+  // The inputs: each change redraws every figure and is kept for this tab.
   const sync = () => { clearTimeout(syncT); syncT = setTimeout(() => remember(false), 250); };
   workers.addEventListener('input', () => { s.workers = Number(workers.value); render(); sync(); });
   sites.addEventListener('input', () => { s.sites = Number(sites.value); render(); sync(); });

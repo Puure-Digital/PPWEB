@@ -2,8 +2,10 @@
 // The home page estimate in full: weekly labour spend, sites, hourly rate and the share of claimed
 // hours unverified (5%, what our sites save on average; 1.7%, the UK sector estimate, or another), worked
 // through to the year, the hours behind it and what a 30-day pilot on one site would hold. How the
-// sites check attendance today drives the comparison. The address keeps the answers
-// (calculator.html?spend=…&sites=…), so a reload or a shared link opens on the same figures.
+// sites check attendance today drives the comparison. A shared link carries the answers
+// (calculator.html?spend=…&sites=…): params.js reads them and takes them out of the address, and
+// this tab remembers them, so a reload opens on the same figures.
+import { PARAMS, remember, recall } from './params.js';
 import { boot } from './boot.js';
 import { initConsent, track } from './consent.js';
 import { initScroll } from './scroll.js';
@@ -39,8 +41,11 @@ function initCalculator() {
   let told = false;
   const used = () => { if (!told) { told = true; track('ViewContent', { content_name: 'Full calculator', content_category: 'Calculator' }); } };
 
-  // Answers: from the address when it holds valid ones, else the home page's defaults.
-  const q = new URLSearchParams(location.search);
+  // Answers: from the address the page opened at (params.js has already taken them out of it),
+  // else what this tab last held, else the home page's defaults.
+  const q = Array.from(PARAMS.keys()).length ? PARAMS : recall('calc');
+  // A shared link's figures are this tab's too, so a reload before any change keeps them.
+  if (Array.from(PARAMS.keys()).length) remember('calc', PARAMS.toString());
   const num = (k, a, b, d) => { const v = Number(q.get(k)); return q.has(k) && v >= a && v <= b ? v : d; };
   const s = {
     spend: nice(num('spend', MIN, MAX, 180000)),
@@ -59,7 +64,7 @@ function initCalculator() {
   const field = { 'x-sites': 'sites', 'x-hourly': 'hourly' };
   const sum = (k) => qs('[data-s="' + k + '"]');
   const work = (k) => qs('[data-w="' + k + '"]');
-  let first = true, dragging = false, urlT, saidT;
+  let first = true, dragging = false, saidT;
 
   // A segmented control's pill slides to the chosen value, and fades where no value matches.
   function press(group, v) {
@@ -139,13 +144,12 @@ function initCalculator() {
     });
   }
 
-  // Changes after the first render are kept in the address (once they settle: browsers limit how
-  // often a page may rewrite it).
+  // Changes after the first render are kept for this tab, so a reload opens on the same figures.
+  // They are not written to the address: the Meta Pixel reports the address of the page.
   function change() {
     used();
     render();
-    clearTimeout(urlT);
-    urlT = setTimeout(() => history.replaceState(null, '', '?' + query() + location.hash), 400);
+    remember('calc', query());
   }
 
   range.addEventListener('input', () => { s.spend = nice(toSpend(Number(range.value))); change(); });

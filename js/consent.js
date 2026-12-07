@@ -36,6 +36,8 @@ function loadPixel() {
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
   /* eslint-enable */
+  // The pixel must not send a page view each time a page rewrites its own address.
+  window.fbq.disablePushState = true;
   // No automatic button or page-metadata collection: only the events this site sends by name.
   window.fbq('set', 'autoConfig', false, PIXEL_ID);
   window.fbq('init', PIXEL_ID);

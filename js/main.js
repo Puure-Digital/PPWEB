@@ -1,5 +1,7 @@
 // PayRoll Protect · home page.
 // Pinned scenes are created top to bottom so ScrollTrigger measures pin spacing correctly.
+// params.js first: it takes a shared estimate's figures out of the address before the pixel can load.
+import './params.js';
 import { boot } from './boot.js';
 import { initConsent } from './consent.js';
 import { initScroll } from './scroll.js';

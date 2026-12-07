@@ -1,5 +1,6 @@
 // Exposure calculator: log-scale slider, presets, rolling figures.
 // The chosen spend is shared (spendNow, and a pp:spend event) so the pilot chart can follow it.
+import { PARAMS } from './params.js';
 import { track } from './consent.js';
 import { qs, qsa, gbp, copyText, confirmCopy } from './util.js';
 import { setOd } from './odometer.js';
@@ -73,8 +74,9 @@ export function initCalc() {
     range.value = toV(s);
     update(s);
   }));
-  // A shared estimate opens at its spend (?spend=…, as "Share this estimate" writes it).
-  const asked = Number(new URLSearchParams(location.search).get('spend'));
+  // A shared estimate opens at its spend (?spend=…, as "Share this estimate" writes it; params.js
+  // has read it and taken it out of the address).
+  const asked = Number(PARAMS.get('spend'));
   if (asked >= MIN && asked <= MAX) range.value = toV(nice(asked));
   update(nice(toSpend(Number(range.value))));
 
