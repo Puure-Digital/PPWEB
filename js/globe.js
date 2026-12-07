@@ -69,6 +69,11 @@ export function initGlobe() {
   let p = RM ? 1 : 0, size = 0, dpr = 1, phi = 0, theta = 0, s = 1, drop = 0, globe = null, visible = false;
   let last = performance.now();
   const drag = { off: 0, vel: 0, down: false, x: 0, t: 0, idle: 0, back: 0, bv: 0 };
+  // The globe draws only while something moves: a step of the scroll story, a drag and its spring
+  // back, a resize. Once a few frames go by unchanged its loop sleeps (a story parked mid-way, reduced
+  // motion, a phone reading the steps beside it) until the next change wakes it.
+  let rest = 0, mark = '';
+  const wake = () => { rest = 0; if (globe && visible) globe.toggle(true); };
   const shown = {};
   const say = (key, v, cls) => {
     if (shown[key] === v + cls) return;
@@ -89,6 +94,7 @@ export function initGlobe() {
     size = box.clientWidth;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     over.width = over.height = Math.round(size * dpr);
+    wake();
   }
 
   // The readouts and labels follow the story even before the globe has loaded.
@@ -110,6 +116,7 @@ export function initGlobe() {
       else if ((drag.idle += dt) > 1.2) {
         const kk = 60, cc = 2 * Math.sqrt(kk);
         for (let h = dt; h > 0; h -= 1 / 240) { const step = Math.min(h, 1 / 240); drag.bv += (-kk * drag.off - cc * drag.bv) * step; drag.off += drag.bv * step; }
+        if (Math.abs(drag.off) < 1e-4 && Math.abs(drag.bv) < 1e-4) { drag.off = 0; drag.bv = 0; }
       }
     }
     const q = story(p);
@@ -117,6 +124,10 @@ export function initGlobe() {
     phi = ph + drag.off; theta = th;
     s = lerp(V0.s, V1.s, q.k); drop = lerp(V0.drop, V1.drop, q.k);
     draw(q);
+    // Asleep after three unchanged frames: the WebGL frame already on screen stays as it is.
+    const key = p + '|' + size + '|' + dpr;
+    if (drag.down || drag.off !== 0 || key !== mark) { rest = 0; mark = key; }
+    else if (++rest > 2 && globe) globe.toggle(false);
   }
 
   function draw(q) {
@@ -248,9 +259,10 @@ export function initGlobe() {
 
   // Drag to spin, with momentum (fine pointers; on touch the page scrolls instead).
   if (FINE && !RM) {
-    box.addEventListener('pointerdown', (e) => { drag.down = true; drag.x = e.clientX; drag.t = performance.now(); drag.vel = 0; drag.bv = 0; box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointerdown', (e) => { drag.down = true; drag.x = e.clientX; drag.t = performance.now(); drag.vel = 0; drag.bv = 0; box.setPointerCapture(e.pointerId); wake(); });
     box.addEventListener('pointermove', (e) => {
       if (!drag.down) return;
+      wake();
       const now = performance.now(), dx = e.clientX - drag.x;
       drag.off += dx * 0.006;
       // A short running average of the pointer's speed, so one jittery event does not set the throw.
@@ -264,7 +276,7 @@ export function initGlobe() {
   }
 
   // Progress: the scroll position, read by the next frame the globe draws.
-  function at(v) { p = v; readouts(story(p)); }
+  function at(v) { p = v; readouts(story(p)); wake(); }
   if (RM) { at(1); return; }
 
   // Desktop: the globe fills the stage, the section pins and a stepper follows the story.
@@ -280,13 +292,13 @@ export function initGlobe() {
     if (i === stepAt) return;
     stepAt = i;
     steps.forEach((st, k) => st.classList.toggle('is-on', k === i));
-    // The caption carries the current step's explanation, swapped with a short fade.
+    // The caption carries the current step's explanation, swapped with a short fade. The class comes
+    // back a frame later, so the fade restarts without forcing a layout in the middle of a scroll.
     if (cap) {
       capN.textContent = qs('.mono', steps[i]).textContent;
       capT.textContent = qs('p', steps[i]).textContent;
       cap.classList.remove('is-in');
-      void cap.offsetWidth;
-      cap.classList.add('is-in');
+      requestAnimationFrame(() => cap.classList.add('is-in'));
     }
   }
   const mm = gsap.matchMedia();

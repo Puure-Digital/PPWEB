@@ -34,11 +34,12 @@
   <script type="importmap">
   {
     "imports": {
-      "/js/booking.js": "/js/booking.js?v=51b11d01",
+      "/js/booking.js": "/js/booking.js?v=a5506c26",
       "/js/boot.js": "/js/boot.js?v=b7767535",
-      "/js/calc.js": "/js/calc.js?v=9ab7ce32",
-      "/js/calculator.js": "/js/calculator.js?v=2ee138af",
-      "/js/charts.js": "/js/charts.js?v=b3aa1dea",
+      "/js/calc.js": "/js/calc.js?v=bae4ee2e",
+      "/js/calculator.js": "/js/calculator.js?v=8e73bf8a",
+      "/js/charts.js": "/js/charts.js?v=0e4105e7",
+      "/js/consent.js": "/js/consent.js?v=62028d8e",
       "/js/cursor.js": "/js/cursor.js?v=2e414155",
       "/js/engine.js": "/js/engine.js?v=3d1c673f",
       "/js/facts.js": "/js/facts.js?v=e2541088",
@@ -47,27 +48,27 @@
       "/js/foot.js": "/js/foot.js?v=276532ca",
       "/js/fx.js": "/js/fx.js?v=9294d68d",
       "/js/gap.js": "/js/gap.js?v=14464ba6",
-      "/js/globe.js": "/js/globe.js?v=3479e3d2",
+      "/js/globe.js": "/js/globe.js?v=76b90602",
       "/js/hero.js": "/js/hero.js?v=479cd15e",
       "/js/how.js": "/js/how.js?v=8b02c5c6",
-      "/js/installation.js": "/js/installation.js?v=e8db4fa0",
+      "/js/installation.js": "/js/installation.js?v=ce2bb77c",
       "/js/leads.js": "/js/leads.js?v=fc0fedeb",
       "/js/leaks.js": "/js/leaks.js?v=7b808e19",
-      "/js/main.js": "/js/main.js?v=0d666947",
+      "/js/main.js": "/js/main.js?v=12958487",
       "/js/match.js": "/js/match.js?v=4ebf8fe5",
       "/js/motion.js": "/js/motion.js?v=88e6303a",
       "/js/nav.js": "/js/nav.js?v=b726957d",
-      "/js/notfound.js": "/js/notfound.js?v=4d2f4a2e",
+      "/js/notfound.js": "/js/notfound.js?v=3cbf62a3",
       "/js/odometer.js": "/js/odometer.js?v=9e775b5e",
       "/js/pilot.js": "/js/pilot.js?v=8d6a80b3",
-      "/js/privacy.js": "/js/privacy.js?v=8d4d23b5",
+      "/js/privacy.js": "/js/privacy.js?v=c1f15125",
       "/js/reveal.js": "/js/reveal.js?v=3385143c",
-      "/js/risk.js": "/js/risk.js?v=74fb4139",
+      "/js/risk.js": "/js/risk.js?v=5d36881b",
       "/js/sat.js": "/js/sat.js?v=fd45992a",
       "/js/scroll.js": "/js/scroll.js?v=e6609c10",
       "/js/scrubs.js": "/js/scrubs.js?v=c6ed5f1e",
-      "/js/start.js": "/js/start.js?v=6639ef1a",
-      "/js/thanks.js": "/js/thanks.js?v=8d0e5dd2",
+      "/js/start.js": "/js/start.js?v=13e3d372",
+      "/js/thanks.js": "/js/thanks.js?v=5897bb38",
       "/js/util.js": "/js/util.js?v=bf53687b",
       "/js/watch.js": "/js/watch.js?v=9dadd350",
       "/js/whatsapp.js": "/js/whatsapp.js?v=e4ddbb48"
@@ -75,7 +76,8 @@
   }
   </script>
   <link rel="modulepreload" href="/js/boot.js?v=b7767535">
-  <link rel="modulepreload" href="/js/calc.js?v=9ab7ce32">
+  <link rel="modulepreload" href="/js/calc.js?v=bae4ee2e">
+  <link rel="modulepreload" href="/js/consent.js?v=62028d8e">
   <link rel="modulepreload" href="/js/cursor.js?v=2e414155">
   <link rel="modulepreload" href="/js/engine.js?v=3d1c673f">
   <link rel="modulepreload" href="/js/flow.js?v=2e5de407">
@@ -89,8 +91,8 @@
   <link rel="modulepreload" href="/js/scroll.js?v=e6609c10">
   <link rel="modulepreload" href="/js/util.js?v=bf53687b">
   <link rel="modulepreload" href="/js/whatsapp.js?v=e4ddbb48">
-  <link rel="stylesheet" href="/css/base.css?v=6735b09f">
-  <link rel="stylesheet" href="/css/sections.css?v=10f81c47">
+  <link rel="stylesheet" href="/css/base.css?v=c42f803a">
+  <link rel="stylesheet" href="/css/sections.css?v=6252cb92">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -180,7 +182,7 @@
             <div class="sn__fig sn__fig--ours"><span>At our 5% site average</span><strong data-sn="ours">£9,000</strong><span>a week · <b data-sn="ours-y">£468,000</b> a year</span></div>
             <div class="sn__fig"><span>At the 1.7% UK estimate</span><strong data-sn="uk">£3,060</strong><span>a week · <b data-sn="uk-y">£159,120</b> a year</span></div>
           </div>
-          <p class="sn__note">A 90-day pilot on one site would hold about <strong data-sn="pilot">£97,714</strong> for query before it is paid. Our average comes from the sites we run; the UK figure is a sector estimate.</p>
+          <p class="sn__note">A 30-day pilot on one site would hold about <strong data-sn="pilot">£20,571</strong> for query before it is paid. Our average comes from the sites we run; the UK figure is a sector estimate.</p>
         </section>
 
         <section class="sn__s" data-s="invoice" aria-labelledby="sn-h-invoice" hidden>
@@ -212,7 +214,7 @@
             <li class="sn__card"><h2>Every claim matched</h2><p>Each invoice line against the terminal record for that worker. Hours it can't prove are held, not paid.</p></li>
             <li class="sn__card"><h2>A weekly report</h2><p>Claimed against recorded, by worker and site. Discrepancies listed, ready for the pay run.</p></li>
             <li class="sn__card"><h2>Live in 14 days</h2><p>Delivery, install, workers enrolled. Your first checked pay run inside a month.</p></li>
-            <li class="sn__card"><h2>90 days, no commitment</h2><p>Run the pilot on one site. Keep it only if the record pays for itself.</p></li>
+            <li class="sn__card"><h2>30 days, no commitment</h2><p>Run the pilot on one site. Keep it only if the record pays for itself.</p></li>
           </ul>
         </section>
 
@@ -236,12 +238,12 @@
               <div><dt>Exposure</dt><dd><b data-sn="ours-y">£468,000</b> a year at our 5% average · <span data-sn="uk-y">£159,120</span> at the UK 1.7%</dd></div>
               <div data-sn="sum-inv" hidden><dt>Your invoice</dt><dd><span data-sn="inv-h">0 h</span> claimed · <b data-sn="inv-5c">£0</b> would be held this week · <span data-sn="inv-f">0 flags</span></dd></div>
               <div><dt>Price</dt><dd><b data-sn="pw">£16.50</b> per worker per month · <span data-sn="pm">£660</span> a month</dd></div>
-              <div><dt>Included</dt><dd>Terminals, satellite link, matching, weekly report, install in 14 days, 90 days with no commitment</dd></div>
+              <div><dt>Included</dt><dd>Terminals, satellite link, matching, weekly report, install in 14 days, 30 days with no commitment</dd></div>
             </dl>
             <div class="sn__offer">
               <p class="sn__offer-k"><span class="tag tag--ok">This week</span></p>
               <p class="sn__offer-h">Call this week and we hold an installation slot: live on your site within 14 days.</p>
-              <p class="sn__offer-s">90 days, no commitment. Keep it only if the record pays for itself.</p>
+              <p class="sn__offer-s">30 days, no commitment. Keep it only if the record pays for itself.</p>
               <div class="sn__acts">
                 <a class="btn btn--primary btn--lg" href="tel:+448000247456">Call 08000 247 456</a>
                 <a class="btn btn--ghost btn--lg btn--wa" data-sn="wa" href="https://wa.me/448000247456" target="_blank" rel="noopener"><svg class="btn__wa" aria-hidden="true"><use href="#i-wa"/></svg><span class="wa-lg">WhatsApp me the one-pager</span><span class="wa-sm">Send it on WhatsApp</span></a>
@@ -281,8 +283,8 @@
       <div class="foot__end">
         <p class="foot__line" data-split><span class="hl-1">Don’t Approve What</span> <span class="hl-2">You Can’t&nbsp;Prove.</span></p>
         <div class="foot__cta">
-          <a class="btn btn--primary btn--lg" href="/book" data-magnetic>Book a 90-day pilot<svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <span class="foot__note"><i aria-hidden="true"></i>90 days · No commitment</span>
+          <a class="btn btn--primary btn--lg" href="/book" data-magnetic>Book a 30-day pilot<svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <span class="foot__note"><i aria-hidden="true"></i>30 days · No commitment</span>
         </div>
       </div>
       <div class="foot__grid">
@@ -325,7 +327,7 @@
         <span>© 2026 PayRoll Protect</span>
         <span class="foot__clock"><i aria-hidden="true"></i>London <time data-clock>--:--:--</time></span>
         <span class="foot__geo">51.577° N, 0.180° E</span>
-        <span class="foot__legal"><a href="/privacy">Privacy</a><a href="/privacy#cookies">Cookies</a></span>
+        <span class="foot__legal"><a href="/privacy">Privacy</a><a href="/privacy#cookies">Cookies</a><button type="button" data-cookie-settings>Cookie settings</button></span>
         <a class="foot__top" href="#top" aria-label="Back to top">
           <svg class="foot__ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><circle class="foot__ring-fg" cx="22" cy="22" r="20.5" pathLength="1"/></svg>
           <svg class="foot__up" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -344,10 +346,11 @@
   <script src="/assets/vendor/gsap.min.js?v=9396f256" defer></script>
   <script src="/assets/vendor/ScrollTrigger.min.js?v=05ca5ad8" defer></script>
   <script src="/assets/vendor/lenis.min.js?v=daec1872" defer></script>
-  <script type="module" src="/js/start.js?v=6639ef1a"></script>
+  <script type="module" src="/js/start.js?v=13e3d372"></script>
   <!-- Visit counting: Metricool (metricool.com). Its loader adds one small script from tracker.metricool.com,
-       which sends the page address, window size and referring page as a pixel request; it sets no cookies.
-       Described on privacy.html#cookies. -->
+       which sends the page address, window size and referring page as a pixel request; it sets no cookies
+       and runs whatever the visitor's cookie choice. The Meta Pixel is separate: js/consent.js loads it
+       only after the visitor accepts. Both are described on privacy.html#cookies. -->
   <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"cd165a1a385b2bbf169b0b89d128390c"})});</script>
 </body>
 </html>

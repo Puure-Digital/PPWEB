@@ -1,5 +1,5 @@
 // Graphs. Governance: what happens to biometric data across one contract. Pilot: claims
-// held for query across a 90-day pilot, at the spend set in the calculator.
+// held for query across a 30-day pilot, at the spend set in the calculator.
 // Both are light instruments that draw with scroll (scrubbed) behind a playhead, in causal
 // order: frame, then data, then the labelled result, and undraw on the way back. Every data
 // mark settles on the critically damped spring, so no value ever overshoots, and a change
@@ -8,7 +8,7 @@
 // readout while it does.
 import { RM, qs, qsa, gbp, clamp } from './util.js';
 import { springSoftAt } from './motion.js';
-import { RATE, DAYS, LIVE, heldBy90, spendNow } from './calc.js';
+import { RATE, DAYS, LIVE, heldInPilot, spendNow } from './calc.js';
 
 // ---------- governance: one contract, three lanes ----------
 // A playhead runs the contract from onboarding to its end, scrubbed by scroll. Consent is given
@@ -65,9 +65,9 @@ function govChart() {
   ScrollTrigger.create({ trigger: fig, start: 'top 85%', end: 'top 25%', scrub: 0.5, animation: tl });
 }
 
-// ---------- pilot: held for query, day 0 to day 90 ----------
+// ---------- pilot: held for query, day 0 to the last day (DAYS) ----------
 // A light instrument. The readout leads: as the line draws with scroll, a playhead runs the days
-// and the figure follows it; once the line reaches day 90 the figure rests on the total. Go-live
+// and the figure follows it; once the line reaches the last day the figure rests on the total. Go-live
 // is marked as the playhead passes day 14. While the reader scrubs, the crosshair takes over the
 // readout, then hands it back.
 function pilotChart() {
@@ -85,7 +85,7 @@ function pilotChart() {
   const tMid = qs('[data-pc="mid"]', fig), tMax = qs('[data-pc="max"]', fig);
   const spendEl = qs('[data-pc="spend"]', fig), summary = qs('[data-pc="summary"]', fig);
 
-  // Share of the 90-day total reached by a given day: nothing until go-live, then steady.
+  // Share of the pilot's total reached by a given day: nothing until go-live, then steady.
   const share = (d) => Math.max(0, (d - LIVE) / (DAYS - LIVE));
   const niceCeil = (v) => {
     const e = Math.pow(10, Math.floor(Math.log10(v)));
@@ -97,7 +97,7 @@ function pilotChart() {
   const sc = { r: 1 };    // the line's height as a share of the axis
   const rv = { p: 0 };    // reveal, left to right
   const shown = { v: 0 }; // the figure in the readout, tweened when the total changes
-  const P_END = 91 / 92;  // reveal share at day 90 (the clip runs from x -1 to 91)
+  const SPAN = DAYS + 2, P_END = (DAYS + 1) / SPAN;  // reveal share at the last day (the clip runs from x -1 to DAYS + 1)
   let total = 0, H = 0, done = false, scrubbing = false;
 
   function measure() { H = plot.clientHeight; }
@@ -105,17 +105,17 @@ function pilotChart() {
     data.setAttribute('transform', 'matrix(1 0 0 ' + sc.r.toFixed(5) + ' 0 ' + (100 - 100 * sc.r).toFixed(3) + ')');
     gsap.set(dot, { y: -sc.r * H });
   }
-  // The readout: a day's figure, or the total by day 90.
+  // The readout: a day's figure, or the total by the last day.
   function say(v, label) {
     shown.v = v;
     val.textContent = gbp(v);
     when.textContent = label;
   }
-  const dayAt = (p) => Math.round(clamp(p * 92 - 1, 0, 90));
+  const dayAt = (p) => Math.round(clamp(p * SPAN - 1, 0, DAYS));
   function setClip() {
     clip.setAttribute('transform', 'matrix(' + rv.p.toFixed(4) + ' 0 0 1 ' + (rv.p - 1).toFixed(4) + ' 0)');
-    // The playhead leads the line; it fades in as it leaves day 0 and out as it reaches day 90.
-    const x = clamp(rv.p * 92 - 1, 0, 90) / 90;
+    // The playhead leads the line; it fades in as it leaves day 0 and out as it reaches the last day.
+    const x = clamp(rv.p * SPAN - 1, 0, DAYS) / DAYS;
     gsap.set(ph, { xPercent: x * 100, opacity: clamp(rv.p / 0.03, 0, 1) * clamp((P_END - rv.p) / 0.03, 0, 1) });
     if (!scrubbing && !done) {
       const d = dayAt(rv.p);
@@ -123,29 +123,29 @@ function pilotChart() {
     }
   }
   function setSpend(s, animate) {
-    total = heldBy90(s);
+    total = heldInPilot(s);
     const max = niceCeil(total);
     const r = total / max;
     tMid.textContent = fmtK(max / 2);
     tMax.textContent = fmtK(max);
     spendEl.textContent = gbp(s);
     summary.textContent = 'Estimate: nothing is held until the site goes live on day 14. From then about ' + gbp(s * RATE)
-      + ' a week is held for query, reaching about ' + gbp(total) + ' by day 90.';
+      + ' a week is held for query, reaching about ' + gbp(total) + ' by day ' + DAYS + '.';
     if (animate && !RM) {
       gsap.to(sc, { r, duration: 0.5, ease: 'springSoft', overwrite: 'auto', onUpdate: place });
       if (done && !scrubbing) {
-        gsap.to(shown, { v: total, duration: 0.5, ease: 'springSoft', overwrite: 'auto', onUpdate: () => say(shown.v, 'by day 90') });
+        gsap.to(shown, { v: total, duration: 0.5, ease: 'springSoft', overwrite: 'auto', onUpdate: () => say(shown.v, 'by day ' + DAYS) });
       }
     } else {
       sc.r = r;
       place();
-      if (done || RM) say(total, 'by day 90');
+      if (done || RM) say(total, 'by day ' + DAYS);
     }
   }
   function settle(on) {
     done = on;
     fig.classList.toggle('is-done', on);
-    if (on) say(total, 'by day 90');
+    if (on) say(total, 'by day ' + DAYS);
     else stop();
   }
 
@@ -167,7 +167,7 @@ function pilotChart() {
     gsap.set(fig, { opacity: 0, y: 24 });
     // Scrubbed: the frame, then the line drawing behind the playhead, then the result. Go-live
     // pings as the playhead passes it; the readout rests on the total once the line is home.
-    const T = 0.45, D = 1.1, atEnd = T + D * springSoftAt(P_END), atLive = T + D * springSoftAt(15 / 92);
+    const T = 0.45, D = 1.1, atEnd = T + D * springSoftAt(P_END), atLive = T + D * springSoftAt((LIVE + 1) / SPAN);
     const tl = fig._tl = gsap.timeline({ // fig._tl: QA handle
       paused: true,
       onUpdate() {
@@ -204,7 +204,7 @@ function pilotChart() {
     if (!scrubbing) return;
     scrubbing = false;
     fig.classList.remove('is-scrub');
-    if (done) say(total, 'by day 90');
+    if (done) say(total, 'by day ' + DAYS);
   }
   // Touch scrubs once the finger moves sideways, so a scroll that starts on the plot never flashes
   // the crosshair.

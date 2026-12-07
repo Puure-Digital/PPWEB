@@ -1554,12 +1554,12 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 .gov .chart__note { border-top-color: var(--hair-dark); color: var(--on-dark-3); }
 @media (max-width: 719px) { .gchart__ticks { grid-column: 1; } }
 
-/* Pilot: claims held for query across a 90-day pilot, at the visitor's spend. A light instrument:
+/* Pilot: claims held for query across a 30-day pilot, at the visitor's spend. A light instrument:
    the readout leads, the line draws behind a playhead, go-live is marked as the playhead passes,
    and the crosshair takes over the readout while the reader scrubs. */
 .pchart { display: flex; flex-direction: column; padding: 0; }
 .pchart__panel { position: relative; padding: clamp(20px, 2.6vw, 30px); overflow: hidden; border-radius: var(--r-lg) var(--r-lg) 0 0; background: transparent; }
-/* Once the line reaches day 90, the panel warms where the held money has built up. */
+/* Once the line reaches day 30, the panel warms where the held money has built up. */
 .pchart__panel::after { content: ""; position: absolute; right: -16%; top: -10%; width: 70%; height: 90%; pointer-events: none; background: radial-gradient(closest-side, rgba(232, 162, 0, 0.12), rgba(232, 162, 0, 0)); opacity: 0; transition: opacity 0.6s var(--spring-soft); }
 .pchart.is-done .pchart__panel::after { opacity: 1; }
 .pchart__panel > * { position: relative; z-index: 1; }
@@ -1571,12 +1571,12 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 .pchart__grid { position: absolute; left: 0; right: 0; bottom: calc(var(--y) * 100%); height: 1px; background: var(--hair); }
 .pchart__grid:first-child { background: var(--hair-2); }
 .pchart__tick { position: absolute; left: 0; bottom: 7px; font: 500 var(--fs-micro)/1 var(--mono); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: var(--ink-3); }
-.pchart__guide { position: absolute; top: -10px; bottom: 0; left: calc(14 / 90 * 100%); width: 1px; background: repeating-linear-gradient(180deg, rgba(var(--fg), 0.3) 0 3px, transparent 3px 6px); }
+.pchart__guide { position: absolute; top: -10px; bottom: 0; left: calc(14 / 30 * 100%); width: 1px; background: repeating-linear-gradient(180deg, rgba(var(--fg), 0.3) 0 3px, transparent 3px 6px); }
 .pchart__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pchart__area { fill: url(#pchart-wash); }
 .pchart__line { fill: none; stroke: var(--amber-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 2px 6px rgba(232, 162, 0, 0.35)); }
 /* Go-live: a green ring on the baseline at day 14, with a ping as the playhead passes it. */
-.pchart__live, .pchart__ping { position: absolute; left: calc(14 / 90 * 100%); bottom: 0; width: 12px; height: 12px; margin: 0 0 -6px -6px; border-radius: 50%; pointer-events: none; }
+.pchart__live, .pchart__ping { position: absolute; left: calc(14 / 30 * 100%); bottom: 0; width: 12px; height: 12px; margin: 0 0 -6px -6px; border-radius: 50%; pointer-events: none; }
 .pchart__live { border: 2px solid var(--lime); background: var(--surface-2); box-shadow: 0 0 0 4px var(--lime-soft); }
 .pchart__ping { border: 1px solid var(--lime); opacity: 0; }
 /* The playhead: a full-width layer with a line of light on its left edge and a short wash
@@ -1596,7 +1596,7 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 .pchart__x { position: relative; height: 12px; margin-top: 12px; font: 500 var(--fs-micro)/1 var(--mono); color: var(--ink-3); }
 .pchart__x span { position: absolute; top: 0; white-space: nowrap; }
 .pchart__x span:first-child { left: 0; }
-.pchart__x .pchart__x14 { left: calc(14 / 90 * 100%); }
+.pchart__x .pchart__x14 { left: calc(14 / 30 * 100%); }
 .pchart__x span:last-child { right: 0; }
 /* Phones: day 14 sits too close to the origin for both labels, and the origin reads without one. */
 @media (max-width: 559px) { .pchart__x span:first-child { display: none; } }
@@ -1623,7 +1623,7 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 .tl__dot::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--ink); opacity: 0; transform: scale(0.4); transition: opacity 0.3s var(--spring-soft), transform 0.45s var(--spring); }
 .tl__m.is-on .tl__dot { box-shadow: inset 0 0 0 1px var(--ink); }
 .tl__m.is-on .tl__dot::before { opacity: 1; transform: none; }
-/* Day 90, the decision, lights lime. */
+/* Day 30, the decision, lights lime. */
 .tl__m--end .tl__dot::before { inset: 0; background: var(--lime); }
 .tl__m--end.is-on .tl__dot { box-shadow: 0 0 0 4px var(--lime-soft); transform: scale(1.15); }
 .tl__day { display: block; margin-bottom: 8px; font-size: 0.6875rem; color: var(--ink-3); }
@@ -2025,14 +2025,14 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 .foot__clock { display: inline-flex; align-items: center; gap: 10px; }
 .foot__clock time { font-family: var(--mono-live); color: #fff; font-variant-numeric: tabular-nums; }
 .foot__legal { display: inline-flex; gap: 18px; }
-.foot__legal a { position: relative; color: var(--on-dark-2); transition: color var(--t-micro) var(--spring-soft); }
-.foot__legal a::after { content: ""; position: absolute; inset: -17px -6px; }
+.foot__legal a, .foot__legal button { position: relative; color: var(--on-dark-2); transition: color var(--t-micro) var(--spring-soft); }
+.foot__legal a::after, .foot__legal button::after { content: ""; position: absolute; inset: -17px -6px; }
 /* Touch: footer links stand 44 px tall. */
 @media (pointer: coarse) {
   .foot__list a { padding-block: 10px; }
   .foot__list a::after { bottom: 7px; }
 }
-@media (hover: hover) { .foot__legal a:hover { color: #fff; } }
+@media (hover: hover) { .foot__legal a:hover, .foot__legal button:hover { color: #fff; } }
 .foot__top { position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border-radius: 50%; color: #fff; transition: transform var(--t-micro) var(--spring); }
 @media (hover: hover) { .foot__top:hover { transform: translateY(-2px); } }
 .foot__top:active { transform: scale(0.94); transition-duration: 0.1s; }

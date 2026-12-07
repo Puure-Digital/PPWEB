@@ -1,6 +1,7 @@
 // PayRoll Protect · home page.
 // Pinned scenes are created top to bottom so ScrollTrigger measures pin spacing correctly.
 import { boot } from './boot.js';
+import { initConsent } from './consent.js';
 import { initScroll } from './scroll.js';
 import { initNav } from './nav.js';
 import { initHero } from './hero.js';
@@ -25,4 +26,5 @@ import { initFlow } from './flow.js';
 import { initReveals } from './reveal.js';
 import { initLive } from './engine.js';
 
+initConsent();
 boot([initFx, initCursor, initScroll, initFlow, initHero, initFacts, initWatch, initGap, initMatch, initLeaks, initHow, mountOdometers, initCalc, initCharts, initScrubs, initGlobe, initPilot, initFaq, initRisk, initFoot, initNav, initReveals, initLive]);

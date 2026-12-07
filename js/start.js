@@ -4,6 +4,7 @@
 // &method=&rate=&company= plus the invoice totals), the step in the hash, so Back works, a reload
 // keeps its place, and the plan page can be sent on or opened from the email.
 import { boot } from './boot.js';
+import { initConsent } from './consent.js';
 import { initScroll } from './scroll.js';
 import { initNav } from './nav.js';
 import { initFx } from './fx.js';
@@ -13,7 +14,7 @@ import { initFlow } from './flow.js';
 import { initReveals } from './reveal.js';
 import { initLive } from './engine.js';
 import { RM, qs, qsa, gbp, clamp, copyText, confirmCopy } from './util.js';
-import { MIN, MAX, RATE, METHODS, heldBy90, toSpend, toV, nice } from './calc.js';
+import { MIN, MAX, RATE, METHODS, heldInPilot, toSpend, toV, nice } from './calc.js';
 import { waLink } from './whatsapp.js';
 import { sendLead } from './leads.js';
 
@@ -98,7 +99,7 @@ function initStart() {
     sites.style.setProperty('--p', ((s.sites - 1) / 19 * 100).toFixed(1) + '%');
     set('ours', gbp(week)); set('ours-y', gbp(week * 52));
     set('uk', gbp(uk)); set('uk-y', gbp(uk * 52));
-    set('pilot', gbp(heldBy90(s.spend / s.sites)));
+    set('pilot', gbp(heldInPilot(s.spend / s.sites)));
     set('pw', '£' + PRICE_PER_WORKER.toFixed(2));
     set('pd', pence(PRICE_PER_WORKER * 12 / 260));
     set('pm', gbp(month));
@@ -208,4 +209,5 @@ function initStart() {
   render();
 }
 
+initConsent();
 boot([initFx, initCursor, initScroll, initFlow, initNav, initFoot, initReveals, initLive, initStart]);

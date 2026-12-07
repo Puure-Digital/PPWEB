@@ -3,12 +3,12 @@
 // whether invoices are checked against attendance, how many ways onto site, and a typical site's
 // weekly labour. Then which of the three leaks, and paying before checking, those answers leave
 // open, what that could cost one site (at the 5% our sites save on average and the 1.7% UK
-// estimate) and what a 90-day pilot would hold, the answers carried to the booking page and the
+// estimate) and what a 30-day pilot would hold, the answers carried to the booking page and the
 // calculator in their addresses. All of it is worked out here, in the browser; nothing is sent.
 // A modal <dialog>, full screen on a phone, opened from any [data-risk-open] or by arriving at
 // #risk-check. Escape, the close button, a click outside it and the browser's Back all close it.
 import { qs, qsa, gbp, RM } from './util.js';
-import { RATE, METHODS, heldBy90 } from './calc.js';
+import { RATE, METHODS, heldInPilot } from './calc.js';
 import { waLink, planLink, estWorkers } from './whatsapp.js';
 import { stopScroll } from './scroll.js';
 
@@ -101,7 +101,7 @@ export function initRisk() {
     out('ours-y').textContent = 'a week · ' + gbp(week * 52) + ' a year';
     out('uk').textContent = gbp(uk);
     out('uk-y').textContent = 'a week · ' + gbp(uk * 52) + ' a year';
-    out('pilot').textContent = gbp(heldBy90(spend));
+    out('pilot').textContent = gbp(heldInPilot(spend));
     out('book').href = '/book?' + new URLSearchParams({ spend, risk: r.level, open: r.open, method: a.method });
     out('calc').href = '/calculator?' + new URLSearchParams({ spend, sites: 1, hourly: 32, rate: RATE * 100, method: a.method });
     // The WhatsApp button opens a chat with the result already written, so the reply can be the one-pager.

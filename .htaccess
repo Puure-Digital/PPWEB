@@ -58,3 +58,41 @@ AddType text/vtt .vtt
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# Security headers, on every response ("always": redirects and the 404 page too). Why each value is
+# what it is, and how to check them live: docs/security-headers-2026-12.md.
+#
+# The Content-Security-Policy lets a page load and run only what it needs:
+#   scripts  this site's files; the inline scripts whose hashes are listed (tools/csp_hashes.py
+#            writes them: run it after tools/stamp.py or any edit to an inline <script>, or the
+#            browser refuses that script); Metricool's tracker (be.js); GoHighLevel's form_embed.js;
+#            Meta's pixel (connect.facebook.net), which js/consent.js loads only after the visitor accepts
+#   styles   this site's stylesheets and inline styles ('unsafe-inline': the pages' style
+#            attributes, the <style> blocks in privacy and proposal, the <style> form_embed.js adds)
+#   images   this site; data: images (the globe's map texture inside cobe.min.js); Metricool's pixel;
+#            Meta's pixel requests (www.facebook.com/tr), after consent only
+#   fetch    this site; the pp-leads Worker (js/leads.js posts there once its WEBHOOK is set); Meta's
+#            pixel (www.facebook.com, connect.facebook.net), after consent only
+#   frames   the GoHighLevel form, and this site (the form's redirect to /thanks may happen inside
+#            its frame)
+#   fonts, films, captions and the manifest come from this site only. No plugins, no <base>, and
+#   forms post only to this site. upgrade-insecure-requests repeats what Hostinger already sends.
+# Only this site may frame its pages: frame-ancestors, and X-Frame-Options for older browsers.
+# HSTS starts at one day (86400 seconds), easy to undo; the doc above has the steps up to a year.
+<IfModule mod_headers.c>
+  # Inline scripts allowed by hash (tools/csp_hashes.py keeps this list): hash, type, pages, start.
+  # csp-hash sha256-TnVB5LKyZpW8o7urw4ajFG8CkSKeHeVZh0GMs6r47GA=  classic  404, book, calculator, installation, privacy, start, thanks: document.documentElement.className = 'js'; addEventListener(
+  # csp-hash sha256-yUAdOPianTKa3xrDIFtK2ZtLnNhSuojWFhZELGAdFyc=  importmap  404, privacy, start, thanks: { "imports": { "/js/booking.js": "/js/booking.js?v=a5506c26"
+  # csp-hash sha256-ttUryf8VgXUUJcSgMtkGitVVyL1rPo3A8i6Fgt59wbc=  classic  404, book, calculator, index, installation, privacy, start, thanks: function loadScript(a){var b=document.getElementsByTagName("
+  # csp-hash sha256-R8+ndG74yDwKa4eYIjdqg7i4LIk7Aca3nw7gM9ax7wQ=  importmap  book, calculator, index, installation: { "imports": { "./js/booking.js": "./js/booking.js?v=a5506c2
+  # csp-hash sha256-cfHhEYDjBlQ6bgC0Nq9SkPJqsiy3bRgJjq/HCkM0fK4=  classic  index: document.documentElement.className = 'js'; // Back to this p
+  # csp-hash sha256-RQndWCEciGscPq/NBjXgjM311kyHaRZfSRTort6mdeo=  classic  index: // The hero's load reveal (css/sections.css) starts once its
+  # csp-hash sha256-fU0yEloVSn3nwfr2P3WpnanbiHMKfF16GikytW8UayI=  classic  index: // The PayRoll Protect shield draws itself as the page loads
+  # csp-hash sha256-YSuxkeiAuJ+acx+MIftkmCnLP1LtQKnmiTrSyndZNSo=  classic  index: (function (v) { v.setAttribute('poster', matchMedia('(max-wi
+  # csp-hash sha256-ijJpYG5oBR4eIuuUGM+w+Z947cBthW26cDx8RhMd2ew=  classic  proposal/index: (function () { const money = (n) => n.toLocaleString('en-GB'
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-TnVB5LKyZpW8o7urw4ajFG8CkSKeHeVZh0GMs6r47GA=' 'sha256-yUAdOPianTKa3xrDIFtK2ZtLnNhSuojWFhZELGAdFyc=' 'sha256-ttUryf8VgXUUJcSgMtkGitVVyL1rPo3A8i6Fgt59wbc=' 'sha256-R8+ndG74yDwKa4eYIjdqg7i4LIk7Aca3nw7gM9ax7wQ=' 'sha256-cfHhEYDjBlQ6bgC0Nq9SkPJqsiy3bRgJjq/HCkM0fK4=' 'sha256-RQndWCEciGscPq/NBjXgjM311kyHaRZfSRTort6mdeo=' 'sha256-fU0yEloVSn3nwfr2P3WpnanbiHMKfF16GikytW8UayI=' 'sha256-YSuxkeiAuJ+acx+MIftkmCnLP1LtQKnmiTrSyndZNSo=' 'sha256-ijJpYG5oBR4eIuuUGM+w+Z947cBthW26cDx8RhMd2ew=' https://tracker.metricool.com/resources/be.js https://link.msgsndr.com/js/form_embed.js https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tracker.metricool.com https://www.facebook.com; font-src 'self'; media-src 'self'; connect-src 'self' https://pp-leads.puuredigital.workers.dev https://www.facebook.com https://connect.facebook.net; frame-src 'self' https://api.leadconnectorhq.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=86400"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

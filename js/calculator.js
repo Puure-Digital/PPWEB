@@ -1,10 +1,11 @@
 // PayRoll Protect · calculator page.
 // The home page estimate in full: weekly labour spend, sites, hourly rate and the share of claimed
 // hours unverified (5%, what our sites save on average; 1.7%, the UK sector estimate, or another), worked
-// through to the year, the hours behind it and what a 90-day pilot on one site would hold. How the
+// through to the year, the hours behind it and what a 30-day pilot on one site would hold. How the
 // sites check attendance today drives the comparison. The address keeps the answers
 // (calculator.html?spend=…&sites=…), so a reload or a shared link opens on the same figures.
 import { boot } from './boot.js';
+import { initConsent, track } from './consent.js';
 import { initScroll } from './scroll.js';
 import { initNav } from './nav.js';
 import { initFx } from './fx.js';
@@ -16,7 +17,7 @@ import { initLive } from './engine.js';
 import { qs, qsa, gbp, clamp, copyText, confirmCopy } from './util.js';
 import { setOd } from './odometer.js';
 import { waLink, planLink, estWorkers } from './whatsapp.js';
-import { MIN, MAX, RATE, METHODS, DAYS, LIVE, heldBy90, toSpend, toV, nice } from './calc.js';
+import { MIN, MAX, RATE, METHODS, DAYS, LIVE, heldInPilot, toSpend, toV, nice } from './calc.js';
 
 const RATES = [1.7, 2.5, 5, 7.5];
 const WEEK_H = 40;
@@ -33,6 +34,10 @@ const GLYPH = ['i-x', 'i-part', 'i-tick'], TONE = ['st--n', 'st--p', 'st--y'];
 function initCalculator() {
   const range = qs('#x-range');
   if (!range) return;
+  // Told to Meta once per page, and only when the visitor changes the figures themselves (change()
+  // never runs for the first render or a shared ?spend= link).
+  let told = false;
+  const used = () => { if (!told) { told = true; track('ViewContent', { content_name: 'Full calculator', content_category: 'Calculator' }); } };
 
   // Answers: from the address when it holds valid ones, else the home page's defaults.
   const q = new URLSearchParams(location.search);
@@ -72,7 +77,7 @@ function initCalculator() {
   function render() {
     const rate = s.pct / 100;
     const week = s.spend * rate, year = week * 52, hours = week / s.hourly;
-    const held = heldBy90(s.spend / s.sites, rate);
+    const held = heldInPilot(s.spend / s.sites, rate);
     // While the thumb is held the figures keep up with it; anything else rolls them.
     const o = { instant: first || dragging, dur: 0.35, step: 0.02 };
     setOd(out.spend, s.spend, o);
@@ -137,6 +142,7 @@ function initCalculator() {
   // Changes after the first render are kept in the address (once they settle: browsers limit how
   // often a page may rewrite it).
   function change() {
+    used();
     render();
     clearTimeout(urlT);
     urlT = setTimeout(() => history.replaceState(null, '', '?' + query() + location.hash), 400);
@@ -237,4 +243,5 @@ function initFormNear() {
 }
 
 initFormNear();
+initConsent();
 boot([initFx, initCursor, initScroll, initFlow, initCalculator, initFoot, initNav, initReveals, initLive]);

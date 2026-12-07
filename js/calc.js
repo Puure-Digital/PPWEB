@@ -1,5 +1,6 @@
 // Exposure calculator: log-scale slider, presets, rolling figures.
 // The chosen spend is shared (spendNow, and a pp:spend event) so the pilot chart can follow it.
+import { track } from './consent.js';
 import { qs, qsa, gbp, copyText, confirmCopy } from './util.js';
 import { setOd } from './odometer.js';
 
@@ -9,9 +10,9 @@ export const MIN = 10000, MAX = 5000000;
 export const RATE = 0.05;
 // How a site may record attendance today, as the calculator, the risk check and the booking page name it.
 export const METHODS = { paper: 'Paper register', app: 'Sign-in app', card: 'Access cards', bio: 'Biometric clocking', none: 'No formal check' };
-// The pilot: 90 days, live on site from day 14. Held for query by day 90 at a weekly spend.
-export const DAYS = 90, LIVE = 14;
-export const heldBy90 = (spend, rate = RATE) => (spend * rate * (DAYS - LIVE)) / 7;
+// The pilot: 30 days, live on site from day 14. Held for query by day 30 at a weekly spend.
+export const DAYS = 30, LIVE = 14;
+export const heldInPilot = (spend, rate = RATE) => (spend * rate * (DAYS - LIVE)) / 7;
 // Our average site's weekly labour spend, where the estimate starts.
 export let spendNow = 180000;
 export const toSpend = (v) => MIN * Math.pow(MAX / MIN, v / 1000);
@@ -25,6 +26,9 @@ export function initCalc() {
   const group = qs('.calc__presets');
   const presets = qsa('.calc__presets button');
   let last = -1, first = true, dragging = false;
+  // Told to Meta once per page, and only when the visitor moves the estimate themselves.
+  let told = false;
+  const used = () => { if (!told) { told = true; track('ViewContent', { content_name: 'Home calculator', content_category: 'Calculator' }); } };
 
   function update(spend) {
     range.style.setProperty('--p', (Number(range.value) / 10).toFixed(1) + '%');
@@ -57,13 +61,14 @@ export function initCalc() {
     if (full) full.href = '/calculator?spend=' + spend;
   }
 
-  range.addEventListener('input', () => update(nice(toSpend(Number(range.value)))));
+  range.addEventListener('input', () => { used(); update(nice(toSpend(Number(range.value)))); });
   // A finger that lands on the track and then scrolls the page puts the spend back as it was.
   let before = null;
   range.addEventListener('pointerdown', (e) => { dragging = true; before = e.pointerType === 'touch' ? range.value : null; });
   range.addEventListener('pointercancel', () => { if (before !== null) { range.value = before; update(nice(toSpend(Number(before)))); } before = null; });
   ['pointerup', 'pointercancel'].forEach((t) => window.addEventListener(t, () => { dragging = false; before = null; }));
   presets.forEach((b) => b.addEventListener('click', () => {
+    used();
     const s = Number(b.dataset.v);
     range.value = toV(s);
     update(s);
