@@ -277,9 +277,10 @@ strong { font-weight: 600; }
 /* A text field's caret blinks in the focus colour, which each surface sets for itself, so it reads
    on the field it is drawn in. */
 input, textarea { caret-color: var(--focus); }
-/* An autofilled field takes the browser's own fill and text colour (Chrome's is light blue with dark
-   text), so there the caret follows the text again. Two rules: a browser that cannot read one of
-   these selectors drops only that rule. */
+/* An autofilled field takes the browser's own fill and text colour, forced with !important (Chrome's
+   is light blue with dark text, Safari's yellow), unless its own rules cover them, as the /start
+   contact fields do (sections.css). Where they show, the caret follows the text again. Two rules:
+   a browser that cannot read one of these selectors drops only that rule. */
 input:autofill, textarea:autofill { caret-color: auto; }
 input:-webkit-autofill, textarea:-webkit-autofill { caret-color: auto; }
 [hidden] { display: none !important; }
