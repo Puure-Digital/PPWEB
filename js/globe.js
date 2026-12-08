@@ -60,6 +60,9 @@ export function initGlobe() {
   const sec = fig.closest('section');
   const stage = qs('.sat__stage', sec);
   const box = qs('.sat-globe__box', fig);
+  // While the globe is pinned its box carries a fade, so the note moves out beside it, into the
+  // stage, and back into the box after.
+  const note = qs('.sat-globe__note', fig);
   const earth = qs('.sat-globe__earth', box), over = qs('.sat-globe__over', box), ctx = over.getContext('2d');
   const labGate = qs('[data-l="gate"]', box), labSrv = qs('[data-l="srv"]', box);
   const read = { link: qs('[data-r="link"]', fig), sent: qs('[data-r="sent"]', fig), queue: qs('[data-r="queue"]', fig) };
@@ -305,6 +308,7 @@ export function initGlobe() {
   mm.add(DESKTOP, () => {
     sec.classList.add('is-scene');
     stage.appendChild(box);
+    if (note) stage.appendChild(note);
     layout();
     const st = ScrollTrigger.create({
       trigger: sec, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * 2.6),
@@ -316,6 +320,7 @@ export function initGlobe() {
     return () => {
       sec.classList.remove('is-scene');
       fig.appendChild(box);
+      if (note) box.appendChild(note);
       layout();
       steps.forEach((x) => x.classList.remove('is-on'));
       stepAt = -1;

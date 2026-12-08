@@ -425,12 +425,14 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 .facts__nums li + li::before { content: ""; position: absolute; left: -24px; top: 0; bottom: 0; width: 1px; background: var(--hair); }
 .facts__nums strong { font-family: var(--mono); font-size: clamp(2rem, 1rem + 1.6vw, 2.5rem); font-weight: 300; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; color: var(--ink); }
 .facts__nums sup { margin-left: 2px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0; vertical-align: super; color: var(--ink-3); }
-.facts__nums li > span { font-size: 0.9375rem; line-height: 1.4; color: var(--ink-2); }
+.facts__nums li > span { font-size: 0.9375rem; line-height: 1.4; text-wrap: balance; color: var(--ink-2); }
 /* Our own figure leads the band, in the headline's green. */
 .facts__ours strong { color: var(--mint); }
 .facts__src { grid-column: 1 / -1; margin: 18px 0 0; max-width: none; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-3); }
 @media (min-width: 1200px) { .facts__src { grid-column: 2; } }
-@media (max-width: 640px) { .facts__nums { grid-template-columns: 1fr; } .facts__nums li { grid-template-columns: auto 1fr; align-items: baseline; gap: 16px; padding: 18px 0; } .facts__nums li + li { box-shadow: inset 0 1px 0 var(--hair); } .facts__nums li + li::before { content: none; } }
+/* On a phone each figure sits beside its label, and the labels share one left edge: each row is a
+   subgrid of one shared figure column (a browser without subgrid keeps each row's own). */
+@media (max-width: 640px) { .facts__nums { grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; } .facts__nums li { grid-column: 1 / -1; grid-template-columns: auto 1fr; grid-template-columns: subgrid; align-items: baseline; gap: 16px; padding: 18px 0; } .facts__nums li + li { box-shadow: inset 0 1px 0 var(--hair); } .facts__nums li + li::before { content: none; } }
 
 /* ============================== LIGHT FROM ABOVE ============================== */
 /* The hero's light, in miniature, over the head of each section that opens a new part of the
@@ -456,7 +458,8 @@ button.hx-pill:focus-visible { border-radius: 999px; }
   .watch__ch { grid-auto-rows: 1fr; }
 }
 .watch__frame { --hud-o: -12px; }
-.watch__screen { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: #070908; box-shadow: var(--shadow-2); }
+/* The film is a dark surface inside a light section: its controls keep the brand green ring. */
+.watch__screen { --focus: var(--em-2); position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: #070908; box-shadow: var(--shadow-2); }
 .watch__screen.is-idle { cursor: none; }
 .watch__screen::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(1, 1, 1, 0) 45%, rgba(1, 1, 1, 0.72)); transition: opacity 0.4s var(--spring-soft); }
 .watch__screen.is-started::after { opacity: 0; }
@@ -582,7 +585,9 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 /* The zoom card is a light instrument, like the leak cards: a panel with a faint grid holds the
    reading (two bars, a ruler and the zoom factor) and the finding sits below it. Green is the
    gate record, amber the hours with no record behind them. */
-.zoom { --panel: var(--card-solid); display: flex; flex-direction: column; }
+/* --zk is the rows' label column, wide enough for "At the terminal" on one line. The ruler starts
+   where the bars do: after the row's padding, the label and the gap beside it. */
+.zoom { --panel: var(--card-solid); --zk: 124px; display: flex; flex-direction: column; }
 .zoom__panel { position: relative; padding: clamp(20px, 2.6vw, 28px); overflow: hidden; border-radius: var(--r-lg) var(--r-lg) 0 0; background: transparent; }
 /* Zoomed in, the panel warms where the unverified hours are: a low amber wash at the right. */
 .zoom__panel::after { content: ""; position: absolute; right: -18%; top: 4%; width: 70%; height: 96%; pointer-events: none; background: radial-gradient(closest-side, rgba(232, 162, 0, 0.12), rgba(232, 162, 0, 0)); opacity: 0; transition: opacity 0.6s var(--spring-soft); }
@@ -597,8 +602,8 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 .zoom.is-zoomed .zoom__cap-b { opacity: 1; transform: none; }
 .zoom__x { flex: none; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: var(--ink-2); }
 .zoom__rows { display: grid; gap: 10px; }
-.zrow { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px; border-radius: var(--r-md); background: rgba(var(--fg), 0.035); box-shadow: inset 0 0 0 1px rgba(var(--fg), 0.09); }
-.zrow__k { font: 500 var(--fs-micro)/1.2 var(--mono); color: var(--ink-3); }
+.zrow { display: grid; grid-template-columns: var(--zk) minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px; border-radius: var(--r-md); background: rgba(var(--fg), 0.035); box-shadow: inset 0 0 0 1px rgba(var(--fg), 0.09); }
+.zrow__k { font: 500 var(--fs-micro)/1.2 var(--mono); white-space: nowrap; color: var(--ink-3); }
 .zrow__v { min-width: 84px; text-align: right; font-size: 0.8125rem; color: var(--ink); }
 /* The zoom is a scale about the right edge of the data layer. Stripes, the amber edge
    and the ruler labels counter-scale so they keep their size. */
@@ -611,7 +616,7 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 .zrow__stripes { position: absolute; top: 0; bottom: 0; right: 0; width: 2000%; transform-origin: 100% 50%; background: repeating-linear-gradient(135deg, rgba(232, 162, 0, 0.85) 0 1.5px, rgba(232, 162, 0, 0.12) 1.5px 6px); }
 .zrow__edge { left: 98.288%; width: 2px; background: var(--amber-line); transform-origin: 0 50%; }
 .zoom.is-zoomed .zrow__edge { animation: lum 5s var(--harmonic) 1.4s infinite; }
-.zoom__ruler { display: flex; justify-content: space-between; margin: 14px 112px 0; font-size: var(--fs-micro); line-height: 16px; color: var(--ink-3); }
+.zoom__ruler { display: flex; justify-content: space-between; margin: 14px 112px 0 calc(var(--zk) + 28px); font-size: var(--fs-micro); line-height: 16px; color: var(--ink-3); }
 .zoom__ruler.is-scaled { position: relative; display: block; height: 16px; overflow: hidden; }
 .ruler__scale { position: absolute; inset: 0; transform-origin: 100% 50%; }
 .rt { position: absolute; top: 0; left: calc(var(--x) * 100%); transform-origin: 0 50%; white-space: nowrap; }
@@ -1392,7 +1397,7 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 .sat-globe__box { position: relative; width: 100%; aspect-ratio: 1; margin-top: 8px; touch-action: pan-y; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
 .sat-globe__earth, .sat-globe__over { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Not pinned (phones, reduced motion): the night side of the globe fades into the stage, so the
-   panel reads as sky, horizon and link rather than a black disc. The note stays unmasked. */
+   panel reads as sky, horizon and link rather than a black disc. */
 .sat-sec:not(.is-scene) .sat-globe__box { -webkit-mask-image: none; mask-image: none; }
 .sat-sec:not(.is-scene) .sat-globe__earth, .sat-sec:not(.is-scene) .sat-globe__over { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 46%, transparent 88%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 46%, transparent 88%); }
 .sat-globe__earth { opacity: 0; transition: opacity 1.2s var(--spring-soft); }
@@ -1403,6 +1408,9 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 /* Narrow phones: the terminal's label drops its side of the site (the readout above still names it),
    so it stays on the globe, left of its point and clear of the servers' label. */
 @media (max-width: 413px) { .sat-globe__at { display: none; } }
+/* The note that the places are illustrative sits in the box's bottom corner. While the globe is
+   pinned, the box carries a fade, so js/globe.js moves the note out beside it, into the stage,
+   where the same corner is the box's. */
 .sat-globe__note { position: absolute; right: 12px; bottom: 10px; padding: 3px 7px; border-radius: 6px; background: rgba(6, 10, 8, 0.88); font-size: 0.6875rem; letter-spacing: 0.02em; color: var(--on-dark-3); }
 @media (min-width: 1024px) {
   /* The globe fills the stage's right side (js/globe.js moves it into the stage); text stays clickable. */
@@ -1888,7 +1896,7 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 @media (pointer: coarse) { .chip { height: 44px; } }
 .chip:active { transform: scale(0.97); }
 .chip:has(input:checked) { background: linear-gradient(180deg, var(--em-2), var(--em-1)); color: #03170D; box-shadow: 0 0 0 3px rgba(11, 190, 93, 0.2); }
-.chip:has(input:focus-visible) { outline: 2px solid var(--lime); outline-offset: 3px; }
+.chip:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
 .vs__cols, .vs__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px; }
 .vs__cols { display: none; }
 .vs__row + .vs__row { border-top: 1px solid var(--hair); }
@@ -1933,7 +1941,7 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 .copybtn { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: transparent; font: 500 0.875rem/1 var(--mono); color: #fff; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); transition: box-shadow var(--t-micro) var(--spring-soft), transform 0.12s var(--spring-soft); }
 @media (hover: hover) { .copybtn:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); } }
 .copybtn:active { transform: scale(0.96); }
-.copybtn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--lime); }
+.copybtn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focus); }
 /* A 44 px hit area (Apple's minimum) from a clear layer above and below. */
 .copybtn { position: relative; }
 .copybtn::after { content: ""; position: absolute; inset: -2px 0; }
@@ -2107,9 +2115,10 @@ html.rk-on { overflow: hidden; }
 .rk-go { display: inline-flex; align-items: center; gap: 12px; margin: 0; padding: 8px 0; border: 0; background: none; color: inherit; font: 500 0.9375rem/1.35 var(--font); text-align: left; cursor: pointer; }
 .rk-go i { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--lime-soft); color: var(--lime-ink); transition: transform var(--t-micro) var(--spring); }
 .rk-go svg { width: 12px; height: 12px; }
-.rk-go span { text-decoration: underline; text-decoration-color: rgba(var(--fg), 0.28); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color var(--t-micro) var(--spring-soft); }
-@media (hover: hover) { .rk-go:hover i { transform: translateX(3px); } .rk-go:hover span { text-decoration-color: currentColor; } }
-.rk-go:focus-visible { outline: 2px solid var(--em-2); outline-offset: 4px; border-radius: 8px; }
+/* One underline, on the label: a span inside it (words kept on one line) shares it. */
+.rk-go > span { text-decoration: underline; text-decoration-color: rgba(var(--fg), 0.28); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color var(--t-micro) var(--spring-soft); }
+@media (hover: hover) { .rk-go:hover i { transform: translateX(3px); } .rk-go:hover > span { text-decoration-color: currentColor; } }
+.rk-go:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 8px; }
 .leaks__go { margin: 26px 0 0; }
 
 .rk { width: min(640px, calc(100vw - 32px)); max-width: none; max-height: min(820px, calc(100dvh - 32px)); margin: auto; padding: 0; border: 0; border-radius: 24px; overflow: auto; overscroll-behavior: contain; background: var(--glass), #0B0E0C; color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--glass-line), var(--glass-hi), 0 40px 120px -24px rgba(0, 0, 0, 0.9); }
@@ -2135,8 +2144,8 @@ html.rk-on { overflow: hidden; }
 .rk__x { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--on-dark-2); cursor: pointer; transition: background-color var(--t-micro) var(--spring-soft), color var(--t-micro) var(--spring-soft); }
 .rk__x svg { width: 22px; height: 22px; }
 @media (hover: hover) { .rk__x:hover { background: rgba(255, 255, 255, 0.07); color: #fff; } }
-.rk__x:focus-visible { outline: 2px solid var(--em-2); outline-offset: 2px; border-radius: 50%; }
-.rk__back:focus-visible { outline: 2px solid var(--em-2); outline-offset: 2px; border-radius: 999px; }
+.rk__x:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 50%; }
+.rk__back:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 999px; }
 .rk__bar { flex: none; height: 2px; margin: 0 24px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .rk__bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--em-1), var(--em-2)); transform: scaleX(var(--p, 0)); transform-origin: left center; transition: transform 0.5s var(--spring); }
 .rk__body { flex: 1 0 auto; padding: clamp(22px, 3.4vw, 34px) 24px 8px; }
@@ -2152,7 +2161,7 @@ html.rk-on { overflow: hidden; }
 .rk__opts button::after { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28); transition: background-color var(--t-micro) var(--spring-soft), box-shadow var(--t-micro) var(--spring-soft); }
 @media (hover: hover) { .rk__opts button:hover { background-color: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26); } }
 .rk__opts button:active { transform: scale(0.99); }
-.rk__opts button:focus-visible { outline: 2px solid var(--em-2); outline-offset: 2px; border-radius: 14px; }
+.rk__opts button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 14px; }
 .rk__opts button[aria-pressed="true"] { background-color: var(--lime-soft); box-shadow: inset 0 0 0 1px rgba(15, 215, 106, 0.6); }
 .rk__opts button[aria-pressed="true"]::after { background: radial-gradient(circle, #0B0E0C 0 3px, var(--em-2) 3.5px); box-shadow: 0 0 12px var(--lime-glow); }
 .rk__opts--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2320,7 +2329,7 @@ html.rk-on { overflow: hidden; }
 .role__a { width: 14px; height: 14px; margin-bottom: 4px; color: var(--mint); transition: transform var(--t-micro) var(--spring-soft); }
 @media (hover: hover) { .role:hover { transform: translateY(-2px); } .role:hover .role__a { transform: translateX(3px); } }
 .role:active { transform: translateY(0); }
-.role:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.role:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 /* Compare: what each way of recording attendance proves, by the risk check's rules (js/risk.js).
    A real table; on phones each check stacks into its own block, the method named beside each answer. */
