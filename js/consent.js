@@ -92,10 +92,16 @@ function revoke() {
   clearMetaCookies();
 }
 
+// It fades and drops away (css/base.css .ck.is-out), then leaves the page; the timer covers a
+// transition that never ends (reduced motion, a hidden tab).
 function closeBanner() {
   if (!banner) return;
-  banner.remove();
+  const b = banner;
   banner = null;
+  b.classList.add('is-out');
+  const gone = () => b.remove();
+  b.addEventListener('transitionend', gone, { once: true });
+  setTimeout(gone, 320);
 }
 
 function openBanner(focus) {

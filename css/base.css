@@ -145,8 +145,9 @@
   --spring: var(--spring-soft);
   --harmonic: cubic-bezier(0.37, 0, 0.63, 1);
   --t-micro: 0.22s;
-  /* springSoft mirrored: exits that accelerate away (js/motion.js springIn). */
-  --spring-in: cubic-bezier(0.65, 0, 0.75, 0.1);
+  /* Exits: a strong ease-out, so a leaving element moves the instant it is told to go (an ease-in
+     start reads as lag). Kept shorter than the entrance it reverses. */
+  --exit: cubic-bezier(0.23, 1, 0.32, 1);
 }
 @supports (animation-timing-function: linear(0, 1)) {
   :root {
@@ -336,12 +337,12 @@ main { counter-reset: sec; }
 .light .btn--primary::before { box-shadow: 0 12px 26px -14px rgba(11, 190, 93, 0.7); }
 @media (hover: hover) { .light .btn--primary:hover { background: var(--em-2); } }
 @media (hover: hover) { .btn--primary:hover::before { opacity: 1; } }
-.btn--primary:active { transform: scale(0.985); transition-duration: 0.1s; }
+.btn--primary:active { transform: scale(0.97); transition-duration: 0.1s; }
 /* Ghost: a thin white ring. */
 .btn--ghost { background: transparent; color: var(--ghost-ink); box-shadow: inset 0 0 0 1px var(--ghost-ring); }
 .btn--ghost::before { background: var(--ghost-fill); }
 @media (hover: hover) { .btn--ghost:hover { transform: translateY(-1px); } .btn--ghost:hover::before { opacity: 1; } }
-.btn--ghost:active { transform: scale(0.985); transition-duration: 0.1s; }
+.btn--ghost:active { transform: scale(0.97); transition-duration: 0.1s; }
 /* Deep: the nav's Book a pilot, a deep green fill inside a thin emerald line. */
 .btn--deep {
   color: #fff;
@@ -350,7 +351,7 @@ main { counter-reset: sec; }
 }
 .btn--deep::before { box-shadow: inset 0 0 0 1px var(--em-2), 0 0 30px rgba(11, 190, 93, 0.32); }
 @media (hover: hover) { .btn--deep:hover::before { opacity: 1; } }
-.btn--deep:active { transform: scale(0.985); transition-duration: 0.1s; }
+.btn--deep:active { transform: scale(0.97); transition-duration: 0.1s; }
 .btn--sm { --h: 40px; padding: 0 18px; font-size: 0.8125rem; }
 @media (pointer: coarse) { .btn--sm::after { content: ""; position: absolute; inset: -3px 0; } }
 .btn--lg { --h: 54px; padding: 0 28px; font-size: 0.9375rem; }
@@ -376,7 +377,7 @@ main { counter-reset: sec; }
    carries on out to the right. */
 .link::before, .link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; pointer-events: none; }
 .link::before { opacity: 0.3; }
-.link::after { transform: scaleX(0); transform-origin: right center; transition: transform 0.45s var(--spring); }
+.link::after { transform: scaleX(0); transform-origin: right center; transition: transform 0.3s var(--spring); }
 .link:focus-visible::after { transform: scaleX(1); transform-origin: left center; }
 @media (hover: hover) { .link:hover::after { transform: scaleX(1); transform-origin: left center; } }
 /* Touch-down response: a press shows the moment the pointer goes down and eases back on release.
@@ -518,7 +519,7 @@ html[data-vt="back"]::view-transition-new(root) { animation-name: vt-rise; }
 @media (min-width: 1024px) {
   /* It enters a beat after the hero's masthead has faded, so the two never show together. */
   .nav { transition: transform 0.6s var(--spring-soft) 0.14s, visibility 0s, color 0.3s var(--spring-soft); }
-  .nav.is-tucked:not(.menu-open) { transform: translateY(calc(-100% - 12px)); visibility: hidden; transition: transform 0.3s var(--spring-in), visibility 0s 0.3s, color 0.3s var(--spring-soft); }
+  .nav.is-tucked:not(.menu-open) { transform: translateY(calc(-100% - 12px)); visibility: hidden; transition: transform 0.3s var(--exit), visibility 0s 0.3s, color 0.3s var(--spring-soft); }
 }
 .nav::before, .nav::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.3s var(--spring-soft); }
 .nav::before { background: rgba(1, 2, 2, 0.72); box-shadow: 0 1px 0 var(--hair); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
@@ -657,7 +658,16 @@ html[data-vt="back"]::view-transition-new(root) { animation-name: vt-rise; }
   border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--r-md);
   box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.8);
   font-size: 0.9375rem; line-height: 1.5;
+  /* It rises a little as it fades in, and drops away faster than it came (js/consent.js). */
+  transition: opacity 0.3s var(--spring-soft), transform 0.3s var(--spring-soft);
 }
+@starting-style { .ck { opacity: 0; transform: translateY(12px); } }
+.ck.is-out { opacity: 0; transform: translateY(8px); pointer-events: none; transition-duration: 0.2s; transition-timing-function: var(--exit); }
+@media (prefers-reduced-motion: reduce) {
+  .ck, .ck.is-out { transform: none; }
+  @starting-style { .ck { transform: none; } }
+}
+.rm .ck, .rm .ck.is-out { transform: none; }
 .ck__t { margin: 0; flex: 1 1 320px; color: #B3B3B3; }
 .ck__t span { display: block; }
 .ck__t a { color: var(--mint-link); text-decoration: underline; text-underline-offset: 2px; }
@@ -666,9 +676,10 @@ html[data-vt="back"]::view-transition-new(root) { animation-name: vt-rise; }
   min-width: 132px; min-height: 44px; padding: 10px 18px;
   font: inherit; font-weight: 600; color: #fff; cursor: pointer;
   background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px;
-  transition: border-color var(--t-micro) var(--spring-soft);
+  transition: border-color var(--t-micro) var(--spring-soft), transform 0.16s var(--spring);
 }
 @media (hover: hover) { .ck__b:hover { border-color: var(--em-2); } }
+.ck__b:active { transform: scale(0.97); transition-duration: 0.1s; }
 .ck__b:focus-visible { outline: 2px solid var(--em-2); outline-offset: 2px; }
 /* On a phone the bar's words stay smaller than the hero's headline, so the headline stays the page's
    largest paint (tests/hero.spec.ts). */

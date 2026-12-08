@@ -317,7 +317,7 @@ button.hx-pill:focus-visible { border-radius: 999px; }
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 44px -20px rgba(0, 0, 0, 0.85);
   -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
   opacity: 0; transform: translate3d(0, calc(-12 * var(--cu)), 0) scale(0.96);
-  transition: opacity 0.25s var(--spring-in), transform 0.3s var(--spring-in);
+  transition: opacity 0.25s var(--exit), transform 0.3s var(--exit);
 }
 .hx-toast.is-in { opacity: 1; transform: none; transition: opacity 0.3s var(--spring-soft), transform 0.7s var(--spring-soft); }
 .hx-toast__i { grid-row: span 2; display: grid; place-items: center; width: calc(28 * var(--cu)); height: calc(28 * var(--cu)); border-radius: 50%; background: rgba(15, 215, 106, 0.16); }
@@ -553,8 +553,8 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 
 /* The way back to the film: a pill of dark glass at the foot of the screen (content shows through,
    blurred; a bright top edge catches the light). It rises and settles to full size as it arrives,
-   and drops away on the mirror of that curve. On touch it can be flicked away (js/watch.js). */
-.wback { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 30px; background: rgba(8, 14, 11, 0.72); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 48px -16px rgba(0, 0, 0, 0.55); color: #fff; opacity: 0; transform: translate(-50%, calc(100% + 24px)) scale(0.94); touch-action: none; transition: transform 0.3s var(--spring-in), opacity 0.2s var(--spring-soft); }
+   and drops away on a quick ease-out. On touch it can be flicked away (js/watch.js). */
+.wback { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 30px; background: rgba(8, 14, 11, 0.72); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 48px -16px rgba(0, 0, 0, 0.55); color: #fff; opacity: 0; transform: translate(-50%, calc(100% + 24px)) scale(0.94); touch-action: none; transition: transform 0.3s var(--exit), opacity 0.2s var(--spring-soft); }
 .wback.is-on { opacity: 1; transform: translate(-50%, 0); transition: transform 0.6s var(--spring), opacity 0.25s var(--spring-soft); }
 .wback__go { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 6px; border: 0; border-radius: 22px; background: transparent; color: #fff; font: 500 0.875rem/1 var(--mono); font-stretch: var(--semi); white-space: nowrap; cursor: pointer; transition: background-color var(--t-micro) var(--spring-soft), transform 0.12s var(--spring-soft); }
 .wback__i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--lime); color: var(--gun); }
@@ -1861,8 +1861,8 @@ button.hx-pill:focus-visible { border-radius: 999px; }
 .cx__note { margin: 20px 0 0; }
 
 /* Phones: while the answers are in view and the estimate is not, the yearly figure rides in a bar
-   at the foot of the screen. It rises on the spring and drops away on its mirror. */
-.cx__bar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 4px; padding: 10px 10px 10px 20px; border-radius: 999px; background: rgba(8, 14, 11, 0.72); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 48px -16px rgba(0, 0, 0, 0.55); color: #fff; opacity: 0; transform: translateY(calc(100% + 24px)) scale(0.96); transition: transform 0.3s var(--spring-in), opacity 0.2s var(--spring-soft); }
+   at the foot of the screen. It rises on the spring and drops away on a quick ease-out. */
+.cx__bar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 4px; padding: 10px 10px 10px 20px; border-radius: 999px; background: rgba(8, 14, 11, 0.72); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 48px -16px rgba(0, 0, 0, 0.55); color: #fff; opacity: 0; transform: translateY(calc(100% + 24px)) scale(0.96); transition: transform 0.3s var(--exit), opacity 0.2s var(--spring-soft); }
 .cx__bar.is-on { opacity: 1; transform: none; transition: transform 0.6s var(--spring), opacity 0.25s var(--spring-soft); }
 .cx__bar-k { grid-column: 1; font: 500 var(--fs-micro)/1.2 var(--mono); color: rgba(255, 255, 255, 0.7); }
 .cx__bar-v { font-family: var(--mono); grid-column: 1; font-size: 1.25rem; font-weight: var(--w-figure); font-stretch: var(--semi); letter-spacing: -0.01em; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -2117,7 +2117,7 @@ html.rk-on { overflow: hidden; }
 .rk[open] { display: flex; flex-direction: column; animation: rk-in 0.5s var(--spring) both; }
 .rk::backdrop { background: rgba(1, 3, 2, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .rk[open]::backdrop { animation: rk-fade 0.3s var(--spring-soft) both; }
-.rk.is-closing { animation: rk-out 0.2s var(--spring-in) both; }
+.rk.is-closing { animation: rk-out 0.2s var(--exit) both; }
 .rk.is-closing::backdrop { animation: rk-fade-out 0.2s var(--spring-soft) both; }
 @keyframes rk-out { to { opacity: 0; transform: translateY(12px) scale(0.985); } }
 @keyframes rk-fade-out { to { opacity: 0; } }
