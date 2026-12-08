@@ -48,7 +48,9 @@
   --lime: #0FD76A;
   --lime-ink: #2CDC7C;
   --lime-soft: rgba(15, 215, 106, 0.14);
-  --lime-glow: rgba(15, 215, 106, 0.45);
+  /* The emerald glows are retired (quieter pass, 8 December 2026): lines, dots and bars keep their
+     colour without a neon halo. Raise the alpha to bring them back. */
+  --lime-glow: rgba(15, 215, 106, 0);
   --amber: #E8A200;
   --amber-ink: #F4B840;
   --amber-soft: rgba(232, 162, 0, 0.16);
@@ -324,18 +326,17 @@ main { counter-reset: sec; }
   transition: transform var(--t-micro) var(--spring);
 }
 .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--t-micro) var(--spring-soft); }
-/* Primary: the hero's emerald pill, a gradient fill inside an emerald ring, dark type (8:1). */
+/* Primary: an emerald pill, a fifth less saturated than the brand green so it leads without
+   shouting; a lit top edge, no ring or halo. Dark type (7:1). Hover lifts it and brightens the fill. */
 .btn--primary {
-  background: linear-gradient(180deg, var(--em-2) 0%, var(--em-1) 100%);
+  background: linear-gradient(180deg, #23C36C 0%, #1DAC5F 100%);
   color: #03170D;
-  box-shadow: 0 0 0 4px rgba(11, 190, 93, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 36px -8px rgba(11, 190, 93, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px -10px rgba(0, 0, 0, 0.6);
 }
-.btn--primary::before { box-shadow: 0 0 0 7px rgba(11, 190, 93, 0.16), 0 14px 46px -6px rgba(11, 190, 93, 0.55); }
+.btn--primary::before { background: rgba(255, 255, 255, 0.1); }
 @media (hover: hover) { .btn--primary:hover { transform: translateY(-1px) scale(1.015); } }
-/* On light the emerald is flat, with a lit top edge; the glow belongs to the dark. */
-.light .btn--primary { background: var(--em-1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); }
-.light .btn--primary::before { box-shadow: 0 12px 26px -14px rgba(11, 190, 93, 0.7); }
-@media (hover: hover) { .light .btn--primary:hover { background: var(--em-2); } }
+/* On light the emerald is flat, with a lit top edge. */
+.light .btn--primary { background: #1DAC5F; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
 @media (hover: hover) { .btn--primary:hover::before { opacity: 1; } }
 .btn--primary:active { transform: scale(0.97); transition-duration: 0.1s; }
 /* Ghost: a thin white ring. */
@@ -347,9 +348,9 @@ main { counter-reset: sec; }
 .btn--deep {
   color: #fff;
   background: linear-gradient(180deg, var(--deep-1), var(--deep-2));
-  box-shadow: inset 0 0 0 1px rgba(15, 215, 106, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 24px rgba(11, 190, 93, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(15, 215, 106, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-.btn--deep::before { box-shadow: inset 0 0 0 1px var(--em-2), 0 0 30px rgba(11, 190, 93, 0.32); }
+.btn--deep::before { box-shadow: inset 0 0 0 1px var(--em-2); }
 @media (hover: hover) { .btn--deep:hover::before { opacity: 1; } }
 .btn--deep:active { transform: scale(0.97); transition-duration: 0.1s; }
 .btn--sm { --h: 40px; padding: 0 18px; font-size: 0.8125rem; }
