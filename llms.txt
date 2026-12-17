@@ -1,0 +1,57 @@
+# PayRoll Protect
+
+> Construction payroll verification for UK contractors. Biometric site attendance at the terminal, matched line by line to every subcontractor labour invoice before payroll runs. Only verified labour gets paid.
+
+PayRoll Protect is based in Romford, London. It sits alongside a contractor's existing payroll and timekeeping systems as a verification layer; it does not replace them. Attendance data exports and reconciles with what the contractor already runs.
+
+**Our figures.** On an average PayRoll Protect site we save £9,000 a week, in labour claims with no record behind them. That is 5% of weekly labour spend, or £468,000 a year. The average site has £180,000 of labour a week and 40 workers.
+
+**UK sector estimate.** Across the UK, an estimated £1.4bn of construction payroll is exposed to fraud every year: £82bn of UK construction payroll at an estimated 1.7% fraud rate. Sources include ONS, CIPP and HMRC.
+
+**How it works.**
+
+1. Worker verified: identity is confirmed by facial structure at a fixed terminal at site entry, with GPS location. No cards, PINs or proxy sign-ins.
+2. Hours captured: in and out times are recorded per worker, per day. The terminal works offline and syncs when the connection returns.
+3. Invoice checked: every claimed line on a subcontractor timesheet or labour invoice is compared, worker by worker, against the verified attendance record.
+4. Exceptions raised: anything without a matching record is flagged and held for query before payroll runs, grouped by type.
+5. Payment released: only verified labour is paid. Every payment carries its evidence.
+
+**What it catches.**
+
+- Ghost workers: names on the invoice that never scanned at the terminal (fake, absent or duplicated). Caught by no scan on the billed day.
+- Inflated hours: claims that outrun the shift (extended hours, padded overtime, wrong start times). Caught by clock-out records that contradict the claim.
+- Proxy clocking: one person signing in for another (buddy clocking, shared cards, unsupervised check-ins). Caught by two scans for one identity at the same moment.
+
+**Installation.**
+
+- The terminal arrives pre-configured and fixes at site entry, where every worker passes. It is ruggedised for outdoor conditions.
+- It connects over Starlink satellite internet, so it needs no site Wi-Fi, phone line or mobile signal. If the satellite link drops, the terminal keeps recording every check-in and syncs when the link returns.
+- Each worker registers their facial structure at the terminal the first time they arrive. Workers install nothing and need no smartphone or app.
+- The site provides a spot at site entry, a clear view of the sky for the Starlink dish, and power for the terminal and the dish.
+- Most sites are live within about two weeks: 14 days from delivery to live.
+
+**The 30-day pilot.** A pilot runs on one site for 30 days, with no commitment. Pre-configured hardware, full onboarding and expert support come with the pilot.
+
+- Day 0: hardware arrives, pre-configured and ready to mount at site entry.
+- Day 1: workers enrol at the terminal on arrival.
+- Day 14: live on site.
+- Days 14 to 30: evidence builds, with every saving documented and costed.
+- Day 30: decide on the evidence. Keep it if the numbers make the case.
+
+Estimate: at the average site's £180,000 a week and 5%, about £9,000 a week is held for query from go-live on day 14, reaching about £20,571 by day 30. A site's real figure comes from its own terminal records, which is what a pilot measures.
+
+**Biometric data.** Workers give consent at onboarding and a Data Processing Agreement is provided. Biometric templates are encrypted, held on UK-based servers, never shared with third parties, and deleted at contract end or earlier on request.
+
+**Contact.** Email hello@payrollprotect.co.uk or call 08000 247 456.
+
+## Pages
+
+- [Home](https://payrollprotect.co.uk/): how PayRoll Protect works, our figures, the 30-day pilot, biometric data handling and the questions finance teams ask first.
+- [Book a 30-day pilot](https://payrollprotect.co.uk/book): request a call to plan a pilot on one of your sites, live in about two weeks, with no commitment.
+- [Exposure calculator](https://payrollprotect.co.uk/calculator): work out what unverified subcontractor labour could cost your sites each year, the hours behind it and what a 30-day pilot would hold for query.
+- [Installation](https://payrollprotect.co.uk/installation): how a pre-configured terminal, connected by Starlink, goes live on a construction site, what arrives and what the site provides.
+- [Price and plan in two minutes](https://payrollprotect.co.uk/start): answer four questions and see your exposure, one of your invoices checked, the price per worker and a plan to call about.
+
+## Optional
+
+- [Privacy and biometric data](https://payrollprotect.co.uk/privacy): how PayRoll Protect handles website visitor data and the biometric data recorded on client sites, and the rights you have over both.
